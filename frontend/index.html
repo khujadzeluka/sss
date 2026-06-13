@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entertainment App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-logo">
+    <svg width="33" height="27" viewBox="0 0 33 27"><path d="M26.463.408 3.579 23.291 0 19.713 0 27h7.288l-3.579-3.579L26.592 0l-.129.408Z" fill="#FC4747"/><path d="M15.963.408 7.288 0 0 7.288l3.579 3.578L26.463.408H15.963Z" fill="#FC4747"/><path d="M32.537 19.712 26.463.408 15.963 27h9.75l3.245-3.245 3.579 3.245Z" fill="#FC4747"/></svg>
+  </div>
+
+  <div class="auth-card" id="login-card">
+    <h1>Login</h1>
+    <div class="form-group">
+      <input type="email" id="login-email" placeholder="Email address" class="auth-input">
+      <span class="field-error" id="login-email-err"></span>
+    </div>
+    <div class="form-group">
+      <input type="password" id="login-password" placeholder="Password" class="auth-input">
+      <span class="field-error" id="login-pass-err"></span>
+    </div>
+    <button class="auth-btn" onclick="handleLogin()">Login to your account</button>
+    <p class="auth-switch">Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a></p>
+  </div>
+
+  <div class="auth-card hidden" id="signup-card">
+    <h1>Sign Up</h1>
+    <div class="form-group">
+      <input type="email" id="signup-email" placeholder="Email address" class="auth-input">
+      <span class="field-error" id="signup-email-err"></span>
+    </div>
+    <div class="form-group">
+      <input type="password" id="signup-password" placeholder="Password" class="auth-input">
+      <span class="field-error" id="signup-pass-err"></span>
+    </div>
+    <div class="form-group">
+      <input type="password" id="signup-repeat" placeholder="Repeat password" class="auth-input">
+      <span class="field-error" id="signup-repeat-err"></span>
+    </div>
+    <button class="auth-btn" onclick="handleSignup()">Create an account</button>
+    <p class="auth-switch">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <svg width="33" height="27" viewBox="0 0 33 27"><path d="M26.463.408 3.579 23.291 0 19.713 0 27h7.288l-3.579-3.579L26.592 0l-.129.408Z" fill="#FC4747"/><path d="M15.963.408 7.288 0 0 7.288l3.579 3.578L26.463.408H15.963Z" fill="#FC4747"/><path d="M32.537 19.712 26.463.408 15.963 27h9.75l3.245-3.245 3.579 3.245Z" fill="#FC4747"/></svg>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn active" data-page="home" onclick="navigate('home')" title="Home">
+        <svg width="20" height="20" viewBox="0 0 20 20"><path d="M8 0H1C.4 0 0 .4 0 1v7c0 .6.4 1 1 1h7c.6 0 1-.4 1-1V1c0-.6-.4-1-1-1Zm0 11H1c-.6 0-1 .4-1 1v7c0 .6.4 1 1 1h7c.6 0 1-.4 1-1v-7c0-.6-.4-1-1-1ZM19 0h-7c-.6 0-1 .4-1 1v7c0 .6.4 1 1 1h7c.6 0 1-.4 1-1V1c0-.6-.4-1-1-1Zm0 11h-7c-.6 0-1 .4-1 1v7c0 .6.4 1 1 1h7c.6 0 1-.4 1-1v-7c0-.6-.4-1-1-1Z" fill="currentColor"/></svg>
+      </button>
+      <button class="nav-btn" data-page="movies" onclick="navigate('movies')" title="Movies">
+        <svg width="20" height="20" viewBox="0 0 20 20"><path d="M16.956 0H3.044A3.044 3.044 0 0 0 0 3.044v13.912A3.044 3.044 0 0 0 3.044 20h13.912A3.044 3.044 0 0 0 20 16.956V3.044A3.044 3.044 0 0 0 16.956 0ZM4 6H2V4h2v2Zm14 0h-2V4h2v2Zm0 10h-2v-2h2v2ZM4 16H2v-2h2v2Zm8-2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z" fill="currentColor"/></svg>
+      </button>
+      <button class="nav-btn" data-page="tv" onclick="navigate('tv')" title="TV Series">
+        <svg width="20" height="20" viewBox="0 0 20 20"><path d="M20 4.481H9.08l2.7-3.278L10.22 0 7 3.909 3.78.029 2.22 1.203l2.7 3.278H0V20h20V4.481Zm-8 11.962H4V6.42h8v10.023Zm5-3.148H14v-1.926h3v1.926Zm0-4.444H14V6.925h3v1.926Z" fill="currentColor"/></svg>
+      </button>
+      <button class="nav-btn" data-page="bookmarks" onclick="navigate('bookmarks')" title="Bookmarks">
+        <svg width="17" height="20" viewBox="0 0 17 20"><path d="M15.387 0c.202 0 .396.04.581.119.291.115.522.295.694.542.172.247.258.52.258.82v17.038c0 .3-.086.573-.258.82a1.43 1.43 0 0 1-.694.542 1.49 1.49 0 0 1-.581.119c-.423 0-.79-.141-1.098-.423L8.46 13.959l-5.83 5.617c-.307.282-.673.423-1.097.423-.202 0-.396-.04-.581-.119a1.43 1.43 0 0 1-.694-.542A1.402 1.402 0 0 1 0 18.52V1.481c0-.3.086-.573.258-.82A1.43 1.43 0 0 1 .952.119 1.49 1.49 0 0 1 1.533 0h13.854Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="nav-avatar" onclick="handleLogout()" title="Logout">
+      <img src="https://i.pravatar.cc/32?img=3" alt="User Avatar">
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="search-bar-wrap">
+      <svg class="search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" class="search-input" id="search-input" placeholder="Search for movies or TV series" oninput="handleSearch(this.value)">
+    </div>
+
+    <section id="page-home" class="page">
+      <h2 class="section-title" id="trending-label">Trending</h2>
+      <div class="trending-scroll" id="trending-list"></div>
+      <h2 class="section-title">Recommended for you</h2>
+      <div class="card-grid" id="recommended-list"></div>
+    </section>
+
+    <section id="page-movies" class="page hidden">
+      <h2 class="section-title" id="movies-title">Movies</h2>
+      <div class="card-grid" id="movies-list"></div>
+    </section>
+
+    <section id="page-tv" class="page hidden">
+      <h2 class="section-title" id="tv-title">TV Series</h2>
+      <div class="card-grid" id="tv-list"></div>
+    </section>
+
+    <section id="page-bookmarks" class="page hidden">
+      <h2 class="section-title">Bookmarked Movies</h2>
+      <div class="card-grid" id="bookmarked-movies-list"></div>
+      <h2 class="section-title" id="bookmarked-tv-heading">Bookmarked TV Series</h2>
+      <div class="card-grid" id="bookmarked-tv-list"></div>
+    </section>
+
+    <section id="page-search" class="page hidden">
+      <h2 class="section-title" id="search-result-title">Found results for ''</h2>
+      <div class="card-grid" id="search-list"></div>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
